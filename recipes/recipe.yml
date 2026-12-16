@@ -17,6 +17,7 @@ modules:
         - networkmanager-submodules
     install:
       packages:
+        - dnf5-plugins
         - umbriel
         - noctalia
         - noctalia-greeter
