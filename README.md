@@ -22,7 +22,7 @@ the build environment, so additional peripherals may need extra packages.
    setup](https://blue-build.org/how-to/cosign/) to generate `cosign.pub`, add
    the private key as the `SIGNING_SECRET` Actions secret, and commit only the
    public key. Enable Actions and allow it to write packages. The workflow builds
-   pull requests and publishes signed images on pushes and a daily schedule.
+   pull requests and publishes signed images on pushes and a weekly schedule (Fridays at 06:20 UTC).
 2. Push the repository and check that the Actions build succeeds. The image is
    `ghcr.io/<github-owner>/my-atomic-os:latest`; make the package public if this
    machine should pull it without registry authentication.
