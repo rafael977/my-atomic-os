@@ -1,6 +1,6 @@
 name: my-atomic-os
 description: Fedora Atomic with Umbriel and Noctalia
-base-image: ghcr.io/blue-build/base-images/fedora-base-nvidia-open
+base-image: quay.io/fedora/fedora-bootc
 image-version: '45'
 
 modules:
@@ -69,8 +69,21 @@ modules:
         - microcode_ctl
         - fwupd
 
+  # Uses Universal Blue's prebuilt NVIDIA open modules for the image kernel.
+  # BlueBuild does not officially support this module on Fedora bootc.
+  - type: akmods
+    base: main
+    nvidia-driver: nvidia-open
+
+  - type: kargs
+    kargs:
+      - rd.driver.blacklist=nouveau
+      - modprobe.blacklist=nouveau
+      - nvidia-drm.modeset=1
+
   - type: script
     scripts:
+      - verify-nvidia.sh
       - configure-desktop.sh
 
   - type: default-flatpaks

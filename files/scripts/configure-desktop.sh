@@ -15,7 +15,7 @@ vt = 1
 
 [default_session]
 command = "/usr/bin/noctalia-greeter-session"
-user = "greeter"
+user = "greetd"
 CONFIG
 systemctl enable greetd.service
 systemctl set-default graphical.target
