@@ -1,0 +1,82 @@
+name: my-atomic-os
+description: Fedora Atomic with Umbriel and Noctalia
+base-image: ghcr.io/blue-build/base-images/fedora-base-nvidia-open
+image-version: '45'
+
+modules:
+  # Terra's release package bootstraps its repository and signing key.
+  - type: script
+    scripts:
+      - install-terra.sh
+
+  - type: dnf
+    group-install:
+      packages:
+        - fonts
+        - system-tools
+        - networkmanager-submodules
+    install:
+      packages:
+        - umbriel
+        - noctalia
+        - noctalia-greeter
+        - greetd
+        - luciole
+        - xdg-desktop-portal
+        - xdg-desktop-portal-umbriel
+        - xdg-desktop-portal-gtk
+        - xorg-x11-server-Xwayland
+        - ghostty
+        - flatpak
+        - zsh
+        - mesa-dri-drivers
+        - mesa-vulkan-drivers
+        - wl-clipboard
+        - pipewire
+        - wireplumber
+        - pipewire-pulseaudio
+        - pipewire-alsa
+        - polkit
+        - accountsservice
+        - upower
+        - power-profiles-daemon
+        - NetworkManager
+        - bluez
+        - oo7-daemon
+        - ddcutil
+        - libheif
+        - gvfs
+        - gvfs-smb
+        - gvfs-mtp
+        - gvfs-afc
+        - udisks2
+        - glycin-loaders
+        - ffmpegthumbnailer
+        - poppler-utils
+        - bat
+        - xdg-terminal-exec
+        - xdg-user-dirs
+        - xdg-utils
+        - google-noto-sans-cjk-vf-fonts
+        - google-noto-serif-cjk-vf-fonts
+        - google-noto-sans-mono-cjk-vf-fonts
+        - iwlwifi-mvm-firmware
+        - iwlbluetooth-firmware
+        - realtek-firmware
+        - nvidia-gpu-firmware
+        - intel-audio-firmware
+        - alsa-sof-firmware
+        - microcode_ctl
+        - fwupd
+
+  - type: script
+    scripts:
+      - configure-desktop.sh
+
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        install:
+          - org.mozilla.firefox
+
+  - type: signing
